@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Yêu Bảo bối</title>
+
+    <style>
+        body {
+            background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+            font-family: Arial, sans-serif;
+            text-align: center;
+            padding-top: 50px;
+        }
+
+        #box {
+            background: white;
+            width: 420px;
+            margin: auto;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+
+        img {
+            width: 150px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+        }
+
+        #text {
+            font-size: 18px;
+            min-height: 80px;
+            margin-bottom: 20px;
+        }
+
+        button {
+            padding: 10px 25px;
+            font-size: 16px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            margin: 5px;
+        }
+
+        #yes {
+            background: #ff5e7e;
+            color: white;
+        }
+
+        #no {
+            background: #ccc;
+        }
+    </style>
+
+    <script>
+        // ====== KỊCH BẢN ======
+        var kichban = [
+            ['Em à, anh có điều muốn nói', 'Anh nói đi'],
+            ['Anh muốn hỏi em là...', 'Đừng ngại, anh cứ nói đi :>']
+        ];
+
+        var loiToTinh = 'Em có yêu anh không?';
+        var xacnhan = 'Anh cũng yêu em nhiều lắm 💖';
+        var tocDo = 50;
+        var khiChonKhong = 'Đừng ngoan cố thế, chọn nút kia đi 😝';
+
+        var linkImg = 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTfVK-S8xykHgyr19sKMMCFOM3HBugLh1LaZA&usqp=CAU';
+        var linkToMess = 'https://www.facebook.com/profile.php?id=100031175888976';
+
+        // ====== XỬ LÝ ======
+        var indexKB = 0;
+        var indexChar = 0;
+        var currentText = '';
+        var typingInterval;
+
+        function typeText(text, callback) {
+            indexChar = 0;
+            currentText = '';
+            document.getElementById("text").innerHTML = '';
+
+            typingInterval = setInterval(function () {
+                if (indexChar < text.length) {
+                    currentText += text.charAt(indexChar);
+                    document.getElementById("text").innerHTML = currentText;
+                    indexChar++;
+                } else {
+                    clearInterval(typingInterval);
+                    if (callback) callback();
+                }
+            }, tocDo);
+        }
+
+        function nextScript() {
+            if (indexKB < kichban.length) {
+                typeText(kichban[indexKB][0], function () {
+                    setTimeout(function () {
+                        typeText(kichban[indexKB][1], function () {
+                            indexKB++;
+                            setTimeout(nextScript, 800);
+                        });
+                    }, 800);
+                });
+            } else {
+                typeText(loiToTinh, function () {
+                    document.getElementById("buttons").style.display = "block";
+                });
+            }
+        }
+
+        function yesClick() {
+            alert(xacnhan);
+            window.location.href = linkToMess;
+        }
+
+        function noClick() {
+            alert(khiChonKhong);
+        }
+
+        window.onload = function () {
+            document.getElementById("img").src = linkImg;
+            nextScript();
+        };
+    </script>
+</head>
+
+<body>
+    <div id="box">
+        <img id="img">
+        <div id="text"></div>
+
+        <div id="buttons" style="display:none;">
+            <button id="yes" onclick="yesClick()">Có ❤️</button>
+            <button id="no" onclick="noClick()">Không 💔</button>
+        </div>
+    </div>
+</body>
+</html>
